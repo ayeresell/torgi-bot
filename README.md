@@ -1,57 +1,75 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white" />
-  <img src="https://img.shields.io/badge/Telegram_Bot-26A5E4?style=flat&logo=telegram&logoColor=white" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white" />
+  <img src="https://app-eta-seven-61.vercel.app/banner-torgibot.svg" width="900"/>
 </p>
 
-<h1 align="center">torgi-bot</h1>
-<p align="center">Telegram bot that automates application submissions on the Moscow Region government portal via Gosuslugi authentication and headless browser.</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Telegram_Bot-26A5E4?style=flat&logo=telegram&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Gosuslugi-0066CC?style=flat"/>
+</p>
+
+<h2 align="center">torgi-bot — автоматизация заявок на госпортале</h2>
+<p align="center">Telegram-бот, который берёт на себя весь процесс подачи заявки на портале Московской области — от авторизации через Госуслуги до финального подтверждения.</p>
 
 ---
 
-## How It Works
+## Как это работает
 
-1. User sends a lot link to the bot in Telegram
-2. Bot launches a headless Chromium browser via Playwright
-3. Authenticates on Gosuslugi (ESIA) — handles SMS confirmation interactively via Telegram
-4. Navigates to the auction lot and submits the application automatically
-5. Session state is persisted to skip re-authentication on next run
+```
+Пользователь в Telegram
+        │
+        ▼  /start + ссылка на лот
+   torgi-bot (Telegraf)
+        │
+        ▼
+  Playwright (headless Chromium)
+        │
+        ├─▶ Авторизация на Госуслугах (ESIA)
+        │         │
+        │         ▼
+        │   SMS-код → бот запрашивает у пользователя → вводит автоматически
+        │
+        ├─▶ Переход на uslugi.mosreg.ru
+        │
+        └─▶ Заполнение и отправка заявки
+                  │
+                  ▼
+        Уведомление об успехе в Telegram
+```
 
-## Features
+## Возможности
 
-- Full Gosuslugi (ESIA) OAuth login flow with SMS code relay
-- Headless browser automation with Playwright
-- Session persistence — no repeated logins
-- Interactive Telegram interface for user input during the flow
+- Полный цикл авторизации через Госуслуги (ESIA OAuth) с relay SMS-кода
+- Headless-автоматизация браузера — никаких ручных действий
+- Сохранение сессии — повторная авторизация не требуется
+- Интерактивный диалог в Telegram для ввода данных во время процесса
 
-## Tech Stack
+## Стек
 
 | | |
 |---|---|
-| Language | TypeScript + Node.js |
-| Bot framework | Telegraf |
-| Browser automation | Playwright (Chromium) |
-| Config | dotenv |
+| Язык | TypeScript + Node.js |
+| Telegram | Telegraf 4 |
+| Браузер | Playwright (Chromium) |
+| Окружение | dotenv |
 
-## Setup
+## Запуск
 
 ```bash
 npm install
 cp .env.example .env
 ```
 
-Fill in `.env`:
-
+Заполни `.env`:
 ```env
-BOT_TOKEN=your_telegram_bot_token
-GOSUSLUGI_LOGIN=your_phone_or_snils
-GOSUSLUGI_PASSWORD=your_password
+BOT_TOKEN=токен_telegram_бота
+GOSUSLUGI_LOGIN=номер_телефона_или_СНИЛС
+GOSUSLUGI_PASSWORD=пароль
 ```
 
-Run:
-
 ```bash
-npm run dev      # development
-npm run build && npm start   # production
+npm run dev        # разработка
+npm run build && npm start  # продакшн
 ```
