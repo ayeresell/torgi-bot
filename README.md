@@ -1,36 +1,57 @@
-# torgi-bot
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white" />
+  <img src="https://img.shields.io/badge/Telegram_Bot-26A5E4?style=flat&logo=telegram&logoColor=white" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white" />
+</p>
 
-Telegram bot that automates applications on the Moscow Region government services portal (uslugi.mosreg.ru) using browser automation.
+<h1 align="center">torgi-bot</h1>
+<p align="center">Telegram bot that automates application submissions on the Moscow Region government portal via Gosuslugi authentication and headless browser.</p>
 
-## What it does
+---
 
-- Logs in via Gosuslugi (ESIA) authentication
-- Navigates the portal and submits applications automatically
-- Handles SMS confirmation flow interactively via Telegram
-- Persists session state to avoid repeated logins
+## How It Works
+
+1. User sends a lot link to the bot in Telegram
+2. Bot launches a headless Chromium browser via Playwright
+3. Authenticates on Gosuslugi (ESIA) — handles SMS confirmation interactively via Telegram
+4. Navigates to the auction lot and submits the application automatically
+5. Session state is persisted to skip re-authentication on next run
+
+## Features
+
+- Full Gosuslugi (ESIA) OAuth login flow with SMS code relay
+- Headless browser automation with Playwright
+- Session persistence — no repeated logins
+- Interactive Telegram interface for user input during the flow
 
 ## Tech Stack
 
-- **TypeScript** + Node.js
-- **Telegraf** — Telegram Bot framework
-- **Playwright** — headless browser automation
-- **dotenv** — environment config
+| | |
+|---|---|
+| Language | TypeScript + Node.js |
+| Bot framework | Telegraf |
+| Browser automation | Playwright (Chromium) |
+| Config | dotenv |
 
 ## Setup
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+cp .env.example .env
+```
 
-2. Copy `.env.example` to `.env` and fill in your credentials:
-   ```
-   BOT_TOKEN=your_telegram_bot_token
-   GOSUSLUGI_LOGIN=your_login
-   GOSUSLUGI_PASSWORD=your_password
-   ```
+Fill in `.env`:
 
-3. Run in dev mode:
-   ```bash
-   npm run dev
-   ```
+```env
+BOT_TOKEN=your_telegram_bot_token
+GOSUSLUGI_LOGIN=your_phone_or_snils
+GOSUSLUGI_PASSWORD=your_password
+```
+
+Run:
+
+```bash
+npm run dev      # development
+npm run build && npm start   # production
+```
